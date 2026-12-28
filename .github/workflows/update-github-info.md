@@ -16,6 +16,7 @@ tools:
     toolsets: [default]
 network:
   allowed: [github.blog, github.com, awesome-copilot.github.com]
+model: gpt-6-luna
 model-routing: false
 engine:
   id: copilot
