@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: read
   pull-requests: read
 tools:
   edit: true
@@ -16,8 +17,7 @@ tools:
     toolsets: [default]
 network:
   allowed: [github.blog, github.com, awesome-copilot.github.com]
-model: gpt-5.6-luna
-model-routing: false
+model: router
 engine:
   id: copilot
   copilot-sdk: true
@@ -25,7 +25,7 @@ safe-outputs:
   create-pull-request:
     title-prefix: "GitHub Info: "
     base-branch: main
-    draft: false
+    draft: true
     allowed-files:
       - site/content/github-info.md
 ---
@@ -44,4 +44,4 @@ Identify recent, relevant developments that help developers learn GitHub faster.
 
 Edit only `site/content/github-info.md`. Before proposing changes, check for an existing open pull request that already updates this page; if one exists, do not create a duplicate. If there are no suitable updates, no meaningful page change, or source evidence is insufficient, make no edits and call `noop` with a brief reason.
 
-When there is a meaningful change, use the configured `create-pull-request` safe output to open a non-draft pull request against `main` for Mona to review. Describe the updates and link the official sources in the pull request body. Do not merge the pull request or write directly to `main`.
+When there is a meaningful change, use the configured `create-pull-request` safe output to open a draft pull request against `main` for Mona to review. Describe the updates and link the official sources in the pull request body. Do not merge the pull request or write directly to `main`.
