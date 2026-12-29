@@ -17,7 +17,7 @@ tools:
     toolsets: [default]
 network:
   allowed: [github.blog, github.com, awesome-copilot.github.com]
-model: router
+model-routing: false
 engine:
   id: copilot
   copilot-sdk: true
